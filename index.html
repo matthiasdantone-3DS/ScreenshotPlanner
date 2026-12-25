@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<title>ScreenshotPlanner</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>ScreenshotPlanner</h1>
+    <p class="subtitle">Trasforma gli screenshot dei compiti in un piano settimanale</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="carica" role="tab">Carica</button>
+    <button class="tab" data-tab="testo" role="tab">Testo</button>
+    <button class="tab" data-tab="compiti" role="tab">Compiti</button>
+    <button class="tab" data-tab="piano" role="tab">Piano</button>
+  </nav>
+
+  <main>
+    <!-- CARICA -->
+    <section id="tab-carica" class="tab-panel active">
+      <div class="card">
+        <h2>Carica screenshot</h2>
+        <p class="muted">Seleziona uno o più screenshot dei compiti. Puoi anche scattare una foto.</p>
+        <div class="btn-row">
+          <label class="btn primary">
+            Scegli file
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+          </label>
+          <label class="btn secondary">
+            Scatta foto
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+          </label>
+        </div>
+        <div id="previewArea" class="preview-area"></div>
+        <div class="btn-row">
+          <button id="ocrBtn" class="btn primary" disabled>Leggi testo (OCR)</button>
+          <button id="clearImagesBtn" class="btn ghost" disabled>Svuota immagini</button>
+        </div>
+        <div id="ocrStatus" class="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- TESTO -->
+    <section id="tab-testo" class="tab-panel">
+      <div class="card">
+        <h2>Testo letto</h2>
+        <p class="muted">Correggi il testo se l'OCR ha sbagliato. Ogni riga diventerà un compito.</p>
+        <textarea id="textArea" rows="10" placeholder="Il testo OCR apparirà qui..."></textarea>
+        <div class="btn-row">
+          <button id="toTasksBtn" class="btn primary">Trasforma in compiti</button>
+          <button id="clearTextBtn" class="btn ghost">Svuota testo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPITI -->
+    <section id="tab-compiti" class="tab-panel">
+      <div class="card">
+        <h2>Compiti</h2>
+        <p class="muted">Modifica materia, scadenza e minuti stimati. Segna fatto/non fatto.</p>
+        <div id="tasksList" class="tasks-list"></div>
+        <div class="btn-row">
+          <button id="addTaskBtn" class="btn secondary">+ Aggiungi compito</button>
+          <button id="clearTasksBtn" class="btn ghost">Svuota compiti</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIANO -->
+    <section id="tab-piano" class="tab-panel">
+      <div class="card">
+        <h2>Piano settimanale</h2>
+        <p class="muted">Trascina i compiti sui giorni. Il carico è in minuti.</p>
+        <div class="week-nav">
+          <button id="prevWeek" class="btn ghost">&larr;</button>
+          <span id="weekLabel" class="week-label"></span>
+          <button id="nextWeek" class="btn ghost">&rarr;</button>
+          <button id="todayWeek" class="btn secondary">Questa settimana</button>
+        </div>
+        <div id="planner" class="planner"></div>
+        <div class="card inbox-card">
+          <h3>Da assegnare</h3>
+          <div id="inbox" class="inbox"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p class="privacy">I tuoi dati restano solo su questo dispositivo: niente account, niente server, niente che esce dal telefono o dal computer.</p>
+    <p class="muted small">ScreenshotPlanner &middot; dati salvati in localStorage</p>
+  </footer>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="btn-row">
+        <button id="modalOk" class="btn primary">OK</button>
+        <button id="modalCancel" class="btn ghost">Annulla</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
